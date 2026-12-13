@@ -1,5 +1,5 @@
 plugins {
-    id "net.fabricmc.fabric-loom" version "1.17.21"
+    id "net.fabricmc.fabric-loom" version "1.20.2"
     id "java"
     id "com.modrinth.minotaur" version "2.10.0"
 }
@@ -65,6 +65,7 @@ modrinth {
     versionNumber = project.mod_version + "+" + project.minecraft_version
     versionName = "Optimal Enchantments " + project.mod_version + " (" + project.minecraft_version + ")"
     versionType = "alpha"
+    changelog = rootProject.file("CHANGELOG.md").text
     uploadFile = tasks.jar
     gameVersions = [project.minecraft_version]
     loaders = ["fabric"]

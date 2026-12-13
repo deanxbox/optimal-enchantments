@@ -198,7 +198,7 @@ public final class PlannerScreen extends Screen {
     private void checkbox(int y, String text, boolean selected, Runnable action) {
         var checkbox = Checkbox.builder(Component.literal(text), font).pos(left, bodyTop + y - scroll)
                 .maxWidth(listWidth).selected(selected).onValueChange((box, value) -> { action.run(); changed(); }).build();
-        checkbox.visible = checkbox.getY() >= bodyTop && checkbox.getBottom() <= bodyBottom;
+        checkbox.setVisible(checkbox.getY() >= bodyTop && checkbox.getBottom() <= bodyBottom);
         addRenderableWidget(checkbox);
     }
 
@@ -282,7 +282,7 @@ public final class PlannerScreen extends Screen {
 
     private PlannerButton bodyButton(int x, int y, int w, int h, String text, Runnable action) {
         var button = button(x, bodyTop + y - scroll, w, h, text, action);
-        button.visible = button.getY() >= bodyTop && button.getBottom() <= bodyBottom;
+        button.setVisible(button.getY() >= bodyTop && button.getBottom() <= bodyBottom);
         return button;
     }
 
@@ -326,7 +326,8 @@ public final class PlannerScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.fill(0, 0, width, height, 0x88000000);
         graphics.fill(left - 10, top, left + panelWidth + 10, bottom, 0xFF000000);
         graphics.fill(left - 9, top + 1, left + panelWidth + 9, bottom - 1, 0xFF2B2B2B);
@@ -370,7 +371,7 @@ public final class PlannerScreen extends Screen {
         graphics.text(font, font.plainSubstrByWidth(notice, panelWidth), left, bottom - 40, 0xFFE8CE96);
         if (!notice.isEmpty() && mouseY >= bottom - 42 && mouseY <= bottom - 28)
             graphics.setTooltipForNextFrame(Component.literal(notice), mouseX, mouseY);
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+        super.extractRenderState(graphics);
     }
 
     private net.minecraft.world.inventory.AnvilMenu anvilMenu() {

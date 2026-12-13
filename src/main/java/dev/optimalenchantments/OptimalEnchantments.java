@@ -55,7 +55,7 @@ public final class OptimalEnchantments implements ClientModInitializer {
             // Vanilla anvil-GUI hammer, scaled down, above the arrow.
             var hammer = PlannerButton.anvil(x + 107, y + 36, 12, 12, "Place next ingredients", ignored -> place(client, anvil, plan));
             hammer.setTooltip(Tooltip.create(Component.literal("Place the next ingredients in the anvil")));
-            hammer.visible = false;
+            hammer.setVisible(false);
             Screens.getWidgets(screen).add(hammer);
             current = null;
             ScreenEvents.afterTick(screen).register(s -> {
@@ -63,11 +63,11 @@ public final class OptimalEnchantments implements ClientModInitializer {
                 if (finished(anvil.getMenu())) plan.update(config, anvil.getMenu(), true);
                 var guide = current = guide(anvil.getMenu(), plan);
                 display = guide == null ? null : buildDisplay(guide, width);
-                hammer.visible = guide != null && guide.ready() && !guide.placed();
+                hammer.setVisible(guide != null && guide.ready() && !guide.placed());
                 hammer.active = anvil.getMenu().getCarried().isEmpty();
             });
             // After the slots (the background would hide an earlier draw); tooltips are deferred, so they stay on top.
-            ScreenEvents.afterForeground(screen).register((s, graphics, mx, my, delta) -> drawGuidance(anvil, plan, graphics, x, y, width, mx, my));
+            ScreenEvents.afterForeground(screen).register((s, graphics) -> drawGuidance(anvil, plan, graphics, x, y, width, graphics.mouseX(), graphics.mouseY()));
         });
     }
 

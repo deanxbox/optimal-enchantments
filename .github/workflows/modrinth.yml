@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: Branch to publish (26.1, 26.2 or main)
+        description: Branch to publish (26.1, 26.2, 26.3 or main)
         required: true
         default: main
 permissions:

@@ -47,7 +47,7 @@ Requires Java 25. Dependencies and Gradle wrapper are version-pinned.
 
 `build` runs the pure-Java solver tests. Client GameTests use their own disposable run directory under `build/run/clientGameTest`; they open the actual UI/anvil, load a test-only custom enchantment, verify config persistence, check closest-item selection, and exercise returning to the anvil without losing inputs. Test fixtures are not packaged in the production jar. Screenshots are generated under that run directory.
 
-Branches: `main` targets 26.3; `26.2` and `26.1` hold their version-specific sources and dependency pins. Build the branch matching your game. Jars are written to `build/libs`.
+Branches: `main` targets 26.4; `26.3`, `26.2` and `26.1` hold their version-specific sources and dependency pins. Build the branch matching your game. Jars are written to `build/libs`.
 
 ## Modrinth publishing
 

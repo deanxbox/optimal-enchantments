@@ -4,7 +4,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
@@ -49,10 +49,10 @@ public final class PlannerButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         if (anvilIcon) {
             int tint = !active ? 0xFF555555 : isHovered() || isFocused() ? 0xFF8C8C8C : 0xFFFFFFFF;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, ANVIL, getX() + 1, getY() + 1, 17f, 7f, 10, 10, 30, 30, 256, 256, tint);
+            graphics.blit(GuiPipeline.TEXTURED, ANVIL, getX() + 1, getY() + 1, 17f, 7f, 10, 10, 30, 30, 256, 256, tint);
             if (isFocused()) graphics.outline(getX(), getY(), getWidth(), getHeight(), 0xFFFFFFFF);
             return;
         }
